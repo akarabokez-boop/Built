@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Répartition - Tâches Ménagères</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .phone {
+    width: 390px;
+    height: 844px;
+    background: #f8f9fa;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 150px; height: 30px;
+    background: #1a1a2e;
+    border-radius: 0 0 20px 20px;
+    z-index: 10;
+  }
+  .status-bar {
+    background: #E65100;
+    padding: 12px 24px 0;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .top-bar {
+    background: linear-gradient(135deg, #FF9800, #E65100);
+    padding: 16px 20px 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .top-bar h1 { font-size: 20px; font-weight: 700; flex: 1; }
+  .top-bar-actions { display: flex; gap: 4px; }
+  .top-bar-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .tabs {
+    display: flex;
+    background: white;
+    border-bottom: 2px solid #f0f0f0;
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 14px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #999;
+    cursor: pointer;
+    position: relative;
+  }
+  .tab.active {
+    color: #FF9800;
+  }
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 20%;
+    width: 60%;
+    height: 3px;
+    background: #FF9800;
+    border-radius: 2px;
+  }
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .swipe-hint {
+    text-align: center;
+    font-size: 11px;
+    color: #bbb;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .swipe-hint .arrow { font-size: 14px; }
+  .assignment-card {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    overflow: hidden;
+    position: relative;
+  }
+  .assignment-card .swipe-bg-left {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 70px;
+    background: #4CAF50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    border-radius: 16px 0 0 16px;
+  }
+  .assignment-card .swipe-bg-right {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 70px;
+    background: #E53935;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    border-radius: 0 16px 16px 0;
+  }
+  .assignment-content {
+    background: white;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+    border-radius: 16px;
+  }
+  .priority-bar {
+    width: 4px;
+    height: 56px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .priority-bar.high { background: #E53935; }
+  .priority-bar.medium { background: #FB8C00; }
+  .priority-bar.low { background: #43A047; }
+  .task-emoji { font-size: 28px; }
+  .assignment-info { flex: 1; }
+  .assignment-info .title { font-size: 14px; font-weight: 600; color: #333; }
+  .assignment-info .member-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 3px;
+  }
+  .member-avatar {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+  }
+  .assignment-info .member-name { font-size: 12px; color: #888; }
+  .assignment-info .meta {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 2px;
+    display: flex;
+    gap: 6px;
+  }
+  .check-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 2.5px solid #4CAF50;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    color: #4CAF50;
+    flex-shrink: 0;
+  }
+  .completed-card .assignment-content {
+    opacity: 0.6;
+  }
+  .completed-card .check-btn {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+  }
+  .completed-card .title {
+    text-decoration: line-through;
+    color: #999 !important;
+  }
+  .auto-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #FF9800, #F57C00);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(255,152,0,0.3);
+  }
+  .stats-summary {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .stat-chip {
+    flex: 1;
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .stat-chip .number {
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .stat-chip .label {
+    font-size: 10px;
+    color: #999;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .bottom-nav {
+    display: flex;
+    background: white;
+    border-top: 1px solid #eee;
+    padding: 8px 0 28px;
+  }
+  .nav-item {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 10px;
+    color: #999;
+  }
+  .nav-item.active { color: #FF9800; }
+  .nav-item .icon { font-size: 22px; margin-bottom: 2px; }
+  .nav-item .label { font-weight: 600; }
+  .fab {
+    position: absolute;
+    bottom: 100px; right: 24px;
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FF9800, #E65100);
+    color: white;
+    font-size: 28px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(255,152,0,0.4);
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>5G 100%</span>
+  </div>
+  <div class="top-bar">
+    <h1>📊 Répartition</h1>
+    <div class="top-bar-actions">
+      <button class="top-bar-btn">🪄</button>
+      <button class="top-bar-btn">＋</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab active">En attente (5)</div>
+    <div class="tab">Terminées (3)</div>
+    <div class="tab">Tout (8)</div>
+  </div>
+  <div class="content">
+    <div class="stats-summary">
+      <div class="stat-chip">
+        <div class="number" style="color:#FB8C00">5</div>
+        <div class="label">EN ATTENTE</div>
+      </div>
+      <div class="stat-chip">
+        <div class="number" style="color:#4CAF50">3</div>
+        <div class="label">TERMINÉES</div>
+      </div>
+      <div class="stat-chip">
+        <div class="number" style="color:#2196F3">62%</div>
+        <div class="label">PROGRESSION</div>
+      </div>
+    </div>
+
+    <div class="swipe-hint">
+      <span class="arrow">←</span> glisser pour compléter / supprimer <span class="arrow">→</span>
+    </div>
+
+    <!-- Assignment 1 -->
+    <div class="assignment-card">
+      <div class="assignment-content">
+        <div class="priority-bar high"></div>
+        <div class="task-emoji">🍳</div>
+        <div class="assignment-info">
+          <div class="title">Préparer le dîner</div>
+          <div class="member-row">
+            <div class="member-avatar" style="background:rgba(76,175,80,0.15)">👩</div>
+            <span class="member-name">Marie</span>
+          </div>
+          <div class="meta">
+            <span>Quotidien</span>
+            <span>•</span>
+            <span>30 min</span>
+            <span>•</span>
+            <span>échéance 09/03</span>
+          </div>
+        </div>
+        <button class="check-btn">○</button>
+      </div>
+    </div>
+
+    <!-- Assignment 2 -->
+    <div class="assignment-card">
+      <div class="assignment-content">
+        <div class="priority-bar medium"></div>
+        <div class="task-emoji">🧹</div>
+        <div class="assignment-info">
+          <div class="title">Passer l'aspirateur</div>
+          <div class="member-row">
+            <div class="member-avatar" style="background:rgba(255,152,0,0.15)">👦</div>
+            <span class="member-name">Lucas</span>
+          </div>
+          <div class="meta">
+            <span>Hebdomadaire</span>
+            <span>•</span>
+            <span>20 min</span>
+          </div>
+        </div>
+        <button class="check-btn">○</button>
+      </div>
+    </div>
+
+    <!-- Assignment 3 -->
+    <div class="assignment-card">
+      <div class="assignment-content">
+        <div class="priority-bar low"></div>
+        <div class="task-emoji">👕</div>
+        <div class="assignment-info">
+          <div class="title">Lancer une lessive</div>
+          <div class="member-row">
+            <div class="member-avatar" style="background:rgba(33,150,243,0.15)">👨</div>
+            <span class="member-name">Pierre</span>
+          </div>
+          <div class="meta">
+            <span>Hebdomadaire</span>
+            <span>•</span>
+            <span>15 min</span>
+          </div>
+        </div>
+        <button class="check-btn">○</button>
+      </div>
+    </div>
+
+    <!-- Assignment 4 -->
+    <div class="assignment-card">
+      <div class="assignment-content">
+        <div class="priority-bar high"></div>
+        <div class="task-emoji">🛒</div>
+        <div class="assignment-info">
+          <div class="title">Faire les courses</div>
+          <div class="member-row">
+            <div class="member-avatar" style="background:rgba(233,30,99,0.15)">👧</div>
+            <span class="member-name">Emma</span>
+          </div>
+          <div class="meta">
+            <span>Hebdomadaire</span>
+            <span>•</span>
+            <span>60 min</span>
+          </div>
+        </div>
+        <button class="check-btn">○</button>
+      </div>
+    </div>
+
+    <!-- Assignment 5 -->
+    <div class="assignment-card">
+      <div class="assignment-content">
+        <div class="priority-bar medium"></div>
+        <div class="task-emoji">🍳</div>
+        <div class="assignment-info">
+          <div class="title">Préparer le petit-déjeuner</div>
+          <div class="member-row">
+            <div class="member-avatar" style="background:rgba(76,175,80,0.15)">👩</div>
+            <span class="member-name">Marie</span>
+          </div>
+          <div class="meta">
+            <span>Quotidien</span>
+            <span>•</span>
+            <span>15 min</span>
+          </div>
+        </div>
+        <button class="check-btn">○</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab">＋</button>
+
+  <div class="bottom-nav">
+    <div class="nav-item">
+      <div class="icon">🏠</div>
+      <div class="label">Accueil</div>
+    </div>
+    <div class="nav-item">
+      <div class="icon">👥</div>
+      <div class="label">Membres</div>
+    </div>
+    <div class="nav-item">
+      <div class="icon">📋</div>
+      <div class="label">Tâches</div>
+    </div>
+    <div class="nav-item active">
+      <div class="icon">📊</div>
+      <div class="label">Répartition</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

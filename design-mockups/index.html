@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tâches Ménagères - Design Mockups</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: white;
+  }
+  h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 16px;
+    opacity: 0.6;
+    margin-bottom: 40px;
+  }
+  .screens {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .screen-wrapper {
+    text-align: center;
+  }
+  .screen-label {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+  iframe {
+    width: 390px;
+    height: 844px;
+    border: none;
+    border-radius: 40px;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+    overflow: hidden;
+  }
+  .nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.1);
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+  .nav-links a:hover {
+    background: rgba(255,255,255,0.2);
+  }
+  .color-palette {
+    max-width: 800px;
+    margin: 60px auto 0;
+    text-align: center;
+  }
+  .color-palette h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .colors {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .color-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 16px;
+    width: 120px;
+    text-align: center;
+  }
+  .color-swatch {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    margin: 0 auto 8px;
+  }
+  .color-name { font-size: 12px; font-weight: 600; }
+  .color-hex { font-size: 11px; opacity: 0.5; margin-top: 2px; }
+  .design-notes {
+    max-width: 800px;
+    margin: 60px auto 0;
+    background: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 30px;
+  }
+  .design-notes h2 { font-size: 20px; margin-bottom: 16px; }
+  .design-notes ul { padding-left: 20px; line-height: 2; opacity: 0.8; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1>Tâches Ménagères</h1>
+  <p class="subtitle">Application de gestion des tâches familiales - Design Mockups</p>
+
+  <div class="nav-links">
+    <a href="01-home.html">Accueil</a>
+    <a href="02-members.html">Membres</a>
+    <a href="03-tasks.html">Tâches</a>
+    <a href="04-assignments.html">Répartition</a>
+  </div>
+
+  <div class="screens">
+    <div class="screen-wrapper">
+      <div class="screen-label">Accueil</div>
+      <iframe src="01-home.html"></iframe>
+    </div>
+    <div class="screen-wrapper">
+      <div class="screen-label">Membres</div>
+      <iframe src="02-members.html"></iframe>
+    </div>
+    <div class="screen-wrapper">
+      <div class="screen-label">Tâches</div>
+      <iframe src="03-tasks.html"></iframe>
+    </div>
+    <div class="screen-wrapper">
+      <div class="screen-label">Répartition</div>
+      <iframe src="04-assignments.html"></iframe>
+    </div>
+  </div>
+
+  <div class="color-palette">
+    <h2>Palette de couleurs</h2>
+    <div class="colors">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#4CAF50"></div>
+        <div class="color-name">Primary</div>
+        <div class="color-hex">#4CAF50</div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#2196F3"></div>
+        <div class="color-name">Secondary</div>
+        <div class="color-hex">#2196F3</div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FF9800"></div>
+        <div class="color-name">Tertiary</div>
+        <div class="color-hex">#FF9800</div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#E53935"></div>
+        <div class="color-name">Haute</div>
+        <div class="color-hex">#E53935</div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FB8C00"></div>
+        <div class="color-name">Moyenne</div>
+        <div class="color-hex">#FB8C00</div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#43A047"></div>
+        <div class="color-name">Basse</div>
+        <div class="color-hex">#43A047</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <h2>Notes de design</h2>
+    <ul>
+      <li><strong>Navigation :</strong> Barre de navigation inférieure pour un accès direct aux 4 sections</li>
+      <li><strong>Accueil :</strong> Vue hebdomadaire + tâches du jour pour un contexte quotidien immédiat</li>
+      <li><strong>Membres :</strong> Grille 2 colonnes avec anneaux de progression SVG autour des avatars</li>
+      <li><strong>Tâches :</strong> Regroupement par catégorie avec en-têtes visuels au lieu d'une liste plate</li>
+      <li><strong>Répartition :</strong> Gestes de glissement (swipe) pour compléter/supprimer rapidement</li>
+      <li><strong>Couleurs :</strong> Chaque écran garde son accent (vert, vert, bleu, orange) via les gradients du top bar</li>
+      <li><strong>Priorité :</strong> Barres latérales colorées (rouge/orange/vert) sur chaque carte de tâche</li>
+      <li><strong>Typographie :</strong> Material3 Typography avec poids variés pour la hiérarchie visuelle</li>
+    </ul>
+  </div>
+</body>
+</html>
