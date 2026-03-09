@@ -1,4 +1,4 @@
-package com.household.tasks.viewmodel
+package com.household.tasks.ui.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel

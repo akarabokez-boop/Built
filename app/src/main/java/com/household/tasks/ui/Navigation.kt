@@ -9,7 +9,7 @@ import com.household.tasks.ui.screens.AssignmentsScreen
 import com.household.tasks.ui.screens.HomeScreen
 import com.household.tasks.ui.screens.MembersScreen
 import com.household.tasks.ui.screens.TasksScreen
-import com.household.tasks.viewmodel.HouseholdViewModel
+import com.household.tasks.ui.viewmodel.HouseholdViewModel
 
 object Routes {
     const val HOME = "home"

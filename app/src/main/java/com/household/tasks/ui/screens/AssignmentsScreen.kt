@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.household.tasks.data.models.*
-import com.household.tasks.viewmodel.HouseholdViewModel
+import com.household.tasks.ui.viewmodel.HouseholdViewModel
 import java.text.SimpleDateFormat
 import java.util.*
 

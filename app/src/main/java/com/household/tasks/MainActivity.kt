@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.household.tasks.ui.HouseholdNavigation
 import com.household.tasks.ui.theme.TachesMenuageresTheme
-import com.household.tasks.viewmodel.HouseholdViewModel
+import com.household.tasks.ui.viewmodel.HouseholdViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

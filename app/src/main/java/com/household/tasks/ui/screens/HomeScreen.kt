@@ -20,8 +20,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.household.tasks.data.models.AssignmentWithDetails
 import com.household.tasks.data.models.TaskPriority
-import com.household.tasks.viewmodel.HouseholdViewModel
-import com.household.tasks.viewmodel.MemberStats
+import com.household.tasks.ui.viewmodel.HouseholdViewModel
+import com.household.tasks.ui.viewmodel.MemberStats
 import java.text.SimpleDateFormat
 import java.util.*
 

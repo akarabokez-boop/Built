@@ -16,8 +16,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.household.tasks.data.models.Member
-import com.household.tasks.viewmodel.HouseholdViewModel
-import com.household.tasks.viewmodel.MemberStats
+import com.household.tasks.ui.viewmodel.HouseholdViewModel
+import com.household.tasks.ui.viewmodel.MemberStats
 
 val MEMBER_EMOJIS = listOf("👤", "👨", "👩", "👦", "👧", "👴", "👵", "🧑", "👨‍💼", "👩‍💼", "🧔", "👱")
 val MEMBER_COLORS = listOf(
